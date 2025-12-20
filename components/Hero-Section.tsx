@@ -26,10 +26,7 @@ const HeroSection = () => {
   const upcomingVideoIndex = (currentIndex % totalVideo) + 1;
 
   const handleVideoLoad = () => {
-    setLoadedVideos((p) => p + 1);
-    // if (loadedVideos + 1 === totalVideo) {
-    //   setIsLoading(false);
-    // }
+    setLoadedVideos((prev) => prev + 1);
   };
 
   const handleMiniVideoClick = () => {
@@ -38,10 +35,10 @@ const HeroSection = () => {
   };
 
   useEffect(() => {
-    if (loadedVideos === totalVideo - 1) {
+    setTimeout(() => {
       setIsLoading(false);
-    }
-  }, [loadedVideos]);
+    }, 2000);
+  }, []);
 
   // Hero Section - Image Animation
   useGSAP(
@@ -95,7 +92,7 @@ const HeroSection = () => {
   return (
     <section className="w-screen h-dvh relative overflow-x-hidden">
       {/* Loader */}
-      {/* {isLoading && (
+      {isLoading && (
         <div className="flex-center absolute z-100 h-dvh w-screen overflow-hidden bg-violet-50">
           <div className="three-body">
             <div className="three-body__dot"></div>
@@ -103,7 +100,7 @@ const HeroSection = () => {
             <div className="three-body__dot"></div>
           </div>
         </div>
-      )} */}
+      )}
       {/* Video Frame */}
       <div
         id="video-frame"
@@ -142,7 +139,7 @@ const HeroSection = () => {
 
           <video
             src={getVideoSource(currentIndex === totalVideo ? 1 : currentIndex)}
-            autoPlay
+            // autoPlay
             muted
             loop
             className="absolute left-0 top-0 size-full object-cover object-center"

@@ -3,6 +3,7 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/all";
+import AnimatedTitle from "./Animated-Title";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -27,15 +28,16 @@ const About = () => {
   });
 
   return (
-    <section className="w-screen min-h-screen">
+    <section id="about" className="w-screen min-h-screen">
       <div className="relative mb-8 mt-36 flex flex-col items-center gap-5">
         <h2 className="font-general text-sm uppercase md:text-[10px]">
           Welcome to Zentry
         </h2>
 
-        <div className="mt-5 text-center text-4xl uppercase leading-[0.8] md:text-8xl">
-          Disc<b>o</b>ver the world's <br /> largest shared <b>a</b>dventure
-        </div>
+        <AnimatedTitle
+          title="Disc<b>o</b>ver the world's <br /> l<b>a</b>rgest shared <b>a</b>dventure"
+          containerClass="mt-5 !text-black text-center"
+        />
 
         <div className="about-subtext">
           <p className="">
