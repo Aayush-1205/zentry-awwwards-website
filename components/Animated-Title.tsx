@@ -6,9 +6,11 @@ import { useEffect, useRef } from "react";
 const AnimatedTitle = ({
   title,
   containerClass,
+  sectionId = "",
 }: {
   title: string;
   containerClass: string;
+  sectionId?: string;
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -37,6 +39,7 @@ const AnimatedTitle = ({
 
   return (
     <div
+      id={sectionId}
       ref={containerRef}
       className={`animated-title special-font ${containerClass}`}
     >

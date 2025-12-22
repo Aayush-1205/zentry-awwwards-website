@@ -13,9 +13,11 @@ const Navbar = () => {
   const [isAudioActive, setIsAudioActive] = useState(false);
   const [lastScrollY, setLastScrollY] = useState(0);
   const [isNavbarVisible, setIsNavbarVisible] = useState(true);
+  const [showTooltip, setShowTooltip] = useState(true);
 
   const navContainerRef = useRef<HTMLDivElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
+  const tooltipTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   const { y: currentScrollY } = useWindowScroll();
 
@@ -42,23 +44,44 @@ const Navbar = () => {
     });
   }, [isNavbarVisible]);
 
+  useEffect(() => {
+    if (currentScrollY !== 0) {
+      setShowTooltip(false);
+    }
+  }, [currentScrollY]);
+
   const toggleAudio = () => {
-    setIsAudioPlaying((p) => !p);
-    setIsAudioActive((p) => !p);
+    setIsAudioPlaying((prev) => !prev);
+    setIsAudioActive((prev) => !prev);
   };
 
   useEffect(() => {
+    if (tooltipTimerRef.current) {
+      clearTimeout(tooltipTimerRef.current);
+      tooltipTimerRef.current = null;
+    }
+
     if (isAudioPlaying) {
       audioRef.current?.play();
+      setShowTooltip(false);
     } else {
-      //   audioRef.current?.muted;
       audioRef.current?.pause();
+      if (currentScrollY === 0 && isAudioActive) {
+        tooltipTimerRef.current = setTimeout(() => {
+          setShowTooltip(true);
+        }, 30000);
+      }
     }
-  }, [isAudioPlaying]);
+
+    return () => {
+      if (tooltipTimerRef.current) {
+        clearTimeout(tooltipTimerRef.current);
+      }
+    };
+  }, [isAudioPlaying, currentScrollY, isAudioActive]);
 
   const navItems = [
     { title: "Nexus", href: "#nexus" },
-    { title: "Vault", href: "#vault" },
     { title: "Prologue", href: "#prologue" },
     { title: "About", href: "#about" },
     { title: "Contact", href: "#contact" },
@@ -92,7 +115,7 @@ const Navbar = () => {
 
             <button
               onClick={toggleAudio}
-              className="ml-10 flex items-center space-x-0.5 cursor-pointer"
+              className="ml-10 flex items-center space-x-0.5 cursor-pointer relative group"
             >
               <audio
                 ref={audioRef}
@@ -109,20 +132,17 @@ const Navbar = () => {
                   style={{ animationDelay: `${bar * 0.1}s` }}
                 />
               ))}
-            </button>
-            {/* <div className="relative inline-block">
-              <button className="inline-flex rounded bg-primary px-[18px] py-2 text-base font-semibold text-white">
-                ToolTip
-              </button>
               <div
-                className={`absolute left-1/2 top-full z-20 mt-3 -translate-x-1/2 whitespace-nowrap rounded bg-black px-4 py-[6px] text-sm font-semibold text-white opacity-0 group-hover:opacity-100`}
+                className={`absolute left-1/2 top-full mt-2 z-20 -translate-x-1/2 whitespace-nowrap rounded bg-black px-4 py-[6px] text-xs font-semibold text-white opacity-0 group-hover:opacity-100 ${
+                  showTooltip ? "opacity-100" : ""
+                }`}
               >
                 <span
                   className={`absolute left-1/2 top-[-3px] -z-10 h-2 w-2 -translate-x-1/2 rotate-45 rounded-sm bg-black`}
                 ></span>
-                ToolTip
+                {isAudioPlaying ? "Playing" : "Paused"}
               </div>
-            </div> */}
+            </button>
           </div>
         </nav>
       </header>

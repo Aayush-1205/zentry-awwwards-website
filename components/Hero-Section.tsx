@@ -6,6 +6,7 @@ import { TiLocationArrow } from "react-icons/ti";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/all";
+import BentoTilt from "./Bento-Tilt";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -33,6 +34,14 @@ const HeroSection = () => {
     setHasClicked(true);
     setCurrentIndex(upcomingVideoIndex);
   };
+
+  useEffect(() => {
+    if (isLoading) {
+      document.body.classList.add("overflow-hidden");
+    } else {
+      document.body.classList.remove("overflow-hidden");
+    }
+  }, [isLoading]);
 
   useEffect(() => {
     setTimeout(() => {
@@ -109,7 +118,7 @@ const HeroSection = () => {
         {/* Videos */}
         <div>
           {/* Mini Video Player */}
-          <div className="mask-clip-path absolute-center absolute z-50 size-64 cursor-pointer overflow-hidden rounded-lg">
+          <BentoTilt className="mask-clip-path absolute-center absolute z-50 size-64 cursor-pointer overflow-hidden rounded-lg">
             <div
               onClick={handleMiniVideoClick}
               className="origin-center scale-50 opacity-0 transition-all duration-500 ease-in hover:scale-100 hover:opacity-100"
@@ -124,7 +133,7 @@ const HeroSection = () => {
                 onLoadedData={handleVideoLoad}
               ></video>
             </div>
-          </div>
+          </BentoTilt>
 
           {/* Video Player */}
           <video
@@ -139,7 +148,7 @@ const HeroSection = () => {
 
           <video
             src={getVideoSource(currentIndex === totalVideo ? 1 : currentIndex)}
-            // autoPlay
+            autoPlay
             muted
             loop
             className="absolute left-0 top-0 size-full object-cover object-center"

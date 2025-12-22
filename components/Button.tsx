@@ -7,7 +7,7 @@ const Button = ({
   rightIcon,
   containerClass,
 }: {
-  id: string;
+  id?: string;
   title: string;
   leftIcon?: JSX.Element;
   rightIcon?: JSX.Element;
